@@ -333,6 +333,25 @@ section.ch{padding:88px 0 24px;scroll-margin-top:120px}
 .wt-goal-n b{color:var(--ink)}
 @media (max-width:520px){.wt-grid{grid-template-columns:1fr 1fr}}
 
+
+/* live app demo */
+.app-stage{grid-template-columns:auto 1fr;gap:28px;align-items:start}
+.device-col{display:flex;flex-direction:column;align-items:center;gap:12px}
+.device{width:380px;border-radius:38px;padding:10px;background:linear-gradient(160deg,#2A3236,#12171A);box-shadow:0 50px 80px -40px rgba(10,14,16,.6),0 0 0 1px #3A4448 inset}
+.device-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 14px 10px;font-family:var(--mono);font-size:.62rem;color:var(--cmute)}
+.live-tag{display:inline-flex;align-items:center;gap:7px;color:var(--phos);text-transform:uppercase;letter-spacing:.06em}
+.live-tag .pulse{color:var(--phos)}
+.device-screen{position:relative;height:720px;border-radius:28px;overflow:hidden;background:#17151F}
+.device-screen iframe{width:100%;height:100%;border:0;display:block;background:transparent}
+.frame-cover{position:absolute;inset:0;display:grid;place-items:center;background:var(--console);color:var(--cmute);font-family:var(--mono);font-size:.72rem;transition:opacity .35s}
+.frame-cover.gone{opacity:0;pointer-events:none}
+.device-actions{display:flex;gap:8px}
+.dv-btn{font-family:var(--mono);font-size:.7rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);transition:all .2s}
+.dv-btn:hover{border-color:var(--ink);color:var(--ink)}
+.feat li b{font-weight:600;color:var(--ink)}
+@media (max-width:960px){.app-stage{grid-template-columns:1fr}.device{width:100%;max-width:400px}}
+@media (max-width:420px){.device{border-radius:30px;padding:8px}.device-screen{height:640px;border-radius:22px}}
+
 /* ── pipeline ── */
 .pipe-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border-bottom:1px solid var(--cline);flex-wrap:wrap}
 .pipe-top p{font-size:.85rem;color:#A9B4AF;max-width:440px}
@@ -435,6 +454,7 @@ section.ch{padding:88px 0 24px;scroll-margin-top:120px}
 .road-i{display:grid;grid-template-columns:14px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
 .road-i:last-child{border-bottom:0;padding-bottom:0}
 .road-i .o{width:10px;height:10px;border-radius:50%;border:2px solid var(--amber);margin-top:5px}
+.road-i .o.ok{border-color:var(--signal);background:var(--signal)}
 .road-i b{font-size:.9rem;font-weight:600;display:block}
 .road-i span{font-size:.8rem;color:var(--ink-soft);display:block;margin-top:3px;line-height:1.5}
 @media (max-width:860px){.res-grid{grid-template-columns:1fr}}
@@ -705,113 +725,69 @@ footer{margin-top:96px;padding:48px 0;border-top:1px solid var(--line)}
   <div class="wrap">
     <div class="ch-head reveal">
       <div class="idx">04 / APPS</div>
-      <div><h2>Software I built, running on hardware I run.</h2><p>Two full-stack apps that I designed, wrote and host myself. Each has its own database and its own subdomain, and each one ships through the same pipeline as this site.</p></div>
+      <div><h2>Software I built, running on hardware I run.</h2><p>Two full-stack apps I designed, wrote and host myself, each with its own database and replicated backups. These are the real apps running on sample data, so go ahead and click around.</p></div>
     </div>
 
     <div class="app-switch reveal d1" role="tablist">
       <button class="app-btn on" data-app="ledger"><span class="ab-i">DG</span><span class="ab-t">DG Ledger<small>shared household finances</small></span></button>
-      <button class="app-btn" data-app="watcher"><span class="ab-i">W</span><span class="ab-t">Watcher<small>watcher.derekcyr.ca</small></span></button>
+      <button class="app-btn" data-app="watcher"><span class="ab-i">W</span><span class="ab-t">Watcher<small>watch collection tracker</small></span></button>
     </div>
 
     <div class="app-stage reveal d2">
-      <!-- DG LEDGER -->
-      <div class="app-pane on" data-pane="ledger">
-        <div class="browser">
-          <div class="b-bar"><span class="dots"><i></i><i></i><i></i></span><span class="b-url"><svg class="i"><use href="#i-lock"/></svg>ledger · private</span></div>
-          <div class="b-body">
-            <div class="mk-tabs"><span class="on">Ledger</span><span>Bills</span><span>Reconcile</span><span>Summary</span></div>
-            <div class="mk-tiles">
-              <div class="mk-tile"><small>Mine</small><span class="sk g" style="width:70%"></span></div>
-              <div class="mk-tile"><small>Joint</small><span class="sk d" style="width:85%"></span></div>
-              <div class="mk-tile"><small>Partner</small><span class="sk a" style="width:55%"></span></div>
-            </div>
-            <div class="mk-row"><span class="av"></span><span class="sk d" style="width:62%"></span><span class="mk-chip j">JOINT</span></div>
-            <div class="mk-row"><span class="av"></span><span class="sk d" style="width:48%"></span><span class="mk-chip m">MINE</span></div>
-            <div class="mk-row"><span class="av"></span><span class="sk d" style="width:70%"></span><span class="mk-chip p">PARTNER</span></div>
-            <div class="mk-row"><span class="av"></span><span class="sk d" style="width:40%"></span><span class="mk-chip j">JOINT</span></div>
-            <div class="mk-row" style="border:0"><span class="av"></span><span class="sk d" style="width:56%"></span><span class="mk-chip m">MINE</span></div>
-            <p class="mk-note">wireframe · real app holds real data</p>
+      <div class="device-col">
+        <div class="device">
+          <div class="device-bar">
+            <span class="live-tag"><span class="pulse"><i></i><i></i></span>Live demo</span>
+            <span class="device-note">sample data · resets on refresh</span>
+          </div>
+          <div class="device-screen">
+            <iframe id="app-frame" title="Live app demo" loading="lazy" data-src="demos/ledger.html"></iframe>
+            <div class="frame-cover" id="frame-cover"><span>Loading demo…</span></div>
           </div>
         </div>
-        <div class="app-info">
-          <p class="kicker">FLAGSHIP · SINGLE-FILE FRONTEND</p>
-          <h3 style="margin-top:10px">DG Ledger</h3>
-          <p class="tag">A shared expense tracker for my household. It started as one HTML file and grew into a full app through a complete redesign and a big feature expansion.</p>
-          <ul class="feat">
-            <li>Three-way split on every expense: mine, joint, or my partner's</li>
-            <li>Joint payer model for shared costs</li>
-            <li>Bills tab for recurring payments</li>
-            <li>Credit card reconciliation tools to match statements against the ledger</li>
-          </ul>
-          <div class="arch"><p class="kicker">ARCHITECTURE</p>
-            <div class="arch-flow"><span>HTML / CSS / JS</span><em>→</em><span>PostgREST API</span><em>→</em><span>PostgreSQL</span></div>
-          </div>
-          <p class="private"><svg class="i"><use href="#i-lock"/></svg>Private: it holds real financial data</p>
-          <div class="chips"><span>JavaScript</span><span>PostgREST</span><span>PostgreSQL</span><span>Coolify</span><span>Docker</span></div>
+        <div class="device-actions">
+          <button class="dv-btn" id="dv-reset">Reset demo</button>
+          <a class="dv-btn" id="dv-open" href="demos/ledger.html" target="_blank" rel="noopener">Open full screen ↗</a>
         </div>
       </div>
-      <!-- WATCHER -->
-      <div class="app-pane" data-pane="watcher">
-        <div class="browser">
-          <div class="b-bar"><span class="dots"><i></i><i></i><i></i></span><span class="b-url"><svg class="i"><use href="#i-lock"/></svg>watcher.derekcyr.ca</span></div>
-          <div class="b-body wt">
-            <div class="wt-head">
-              <div><p class="wt-h">My collection</p><p class="wt-sub">4 in rotation · 3 ideas · 1 goal</p></div>
-              <span class="wt-add">+ Add watch</span>
-            </div>
-            <div class="wt-tabs" role="tablist">
-              <button class="wt-tab on" data-v="rot">Rotation</button><button class="wt-tab" data-v="ideas">Ideas</button><button class="wt-tab" data-v="plan">Planning</button>
-            </div>
 
-            <div class="wt-view on" data-v="rot">
-              <div class="wt-stats">
-                <div><b>21</b><span>days logged</span></div><div><b>BB58</b><span>most worn</span></div><div><b>4</b><span>in rotation</span></div>
-              </div>
-              <div class="wt-grid">
-                <div class="wt-card"><div class="dial" style="--dial:#16191D;--hand:#E9E4D6" aria-label="Black dial"><i class="hh"></i><i class="mh"></i><b></b></div><p class="wn">Black Bay 58</p><p class="wb">Tudor</p><div class="wt-wear"><i style="width:43%"></i></div><p class="wc">9 days · 43%</p></div>
-                <div class="wt-card"><div class="dial" style="--dial:#1F4A3B;--hand:#F2EEE2" aria-label="Green dial"><i class="hh"></i><i class="mh"></i><b></b></div><p class="wn">Alpinist</p><p class="wb">Seiko</p><div class="wt-wear"><i style="width:29%"></i></div><p class="wc">6 days · 29%</p></div>
-                <div class="wt-card"><div class="dial" style="--dial:#EDE6D3;--hand:#1B1E22" aria-label="Cream dial"><i class="hh"></i><i class="mh"></i><b></b></div><p class="wn">Khaki Field</p><p class="wb">Hamilton</p><div class="wt-wear"><i style="width:19%"></i></div><p class="wc">4 days · 19%</p></div>
-                <div class="wt-card"><div class="dial" style="--dial:#1E2D4A;--hand:#E9E4D6" aria-label="Blue dial"><i class="hh"></i><i class="mh"></i><b></b></div><p class="wn">Bambino</p><p class="wb">Orient</p><div class="wt-wear"><i style="width:9%"></i></div><p class="wc">2 days · 9%</p></div>
-              </div>
-              <div class="wt-week"><span>This week</span><div><i style="background:#16191D"></i><i style="background:#1F4A3B"></i><i style="background:#16191D"></i><i style="background:#EDE6D3;border:1px solid #D8D2C0"></i><i style="background:#16191D"></i><i style="background:#1E2D4A"></i><i class="today"></i></div></div>
-            </div>
-
-            <div class="wt-view" data-v="ideas">
-              <div class="wt-list">
-                <div class="wt-row"><div class="dial" style="--dial:#F4F4F1;--hand:#1B1E22" aria-label="White dial"><i class="hh"></i><i class="mh"></i><b></b></div><div><p class="wn">Snowflake</p><p class="wb">Grand Seiko</p></div><div class="wt-r"><b>$8,500</b><span class="pill a">Dream</span></div></div>
-                <div class="wt-row"><div class="dial" style="--dial:#121417;--hand:#E9E4D6" aria-label="Black dial"><i class="hh"></i><i class="mh"></i><b></b></div><div><p class="wn">Speedmaster Professional</p><p class="wb">Omega</p></div><div class="wt-r"><b>$9,800</b><span class="pill a">Someday</span></div></div>
-                <div class="wt-row"><div class="dial" style="--dial:#202326;--hand:#F2EEE2" aria-label="Black dial"><i class="hh"></i><i class="mh"></i><b></b></div><div><p class="wn">556 A</p><p class="wb">Sinn</p></div><div class="wt-r"><b>$1,900</b><span class="pill g">Next up</span></div></div>
-              </div>
-            </div>
-
-            <div class="wt-view" data-v="plan">
-              <div class="wt-goal">
-                <div class="wt-goal-top"><div class="dial" style="--dial:#202326;--hand:#F2EEE2" aria-label="Black dial"><i class="hh"></i><i class="mh"></i><b></b></div><div><p class="wb">NEXT PURCHASE</p><p class="wn" style="font-size:1rem">Sinn 556 A</p><p class="wc">Target: March</p></div></div>
-                <div class="wt-prog"><i style="width:65%"></i></div>
-                <div class="wt-goal-n"><span><b>$1,240</b> saved</span><span>of $1,900 · 65%</span></div>
-              </div>
-              <div class="wt-list" style="margin-top:12px">
-                <div class="wt-row slim"><div><p class="wn">Sell or keep</p><p class="wb">Bambino: 2 wears in 30 days</p></div><div class="wt-r"><span class="pill a">Review</span></div></div>
-                <div class="wt-row slim"><div><p class="wn">Strap</p><p class="wb">Green NATO for the Alpinist</p></div><div class="wt-r"><b>$35</b></div></div>
-              </div>
-            </div>
-            <p class="mk-note">sample data · the live app holds my real collection</p>
-          </div>
-        </div>
+      <div class="app-pane on" data-pane="ledger">
         <div class="app-info">
-          <p class="kicker">SEPARATE FRONTEND + API</p>
-          <h3 style="margin-top:10px">Watcher</h3>
-          <p class="tag">A tracker for my watch collection: what is in rotation, what I am considering, and what I am planning next. The frontend and API run on separate subdomains.</p>
+          <p class="kicker">FLAGSHIP · INSTALLABLE WEB APP</p>
+          <h3 style="margin-top:10px">DG Ledger</h3>
+          <p class="tag">The money app my household actually runs on. Every purchase lands in one of three accounts: mine, joint, or my partner's. Then it all rolls up into budgets, bills and the credit card balance. Try logging an expense in the demo.</p>
           <ul class="feat">
-            <li>Rotation, ideas and planning views</li>
-            <li>Photos stored in Postgres alongside the rest of the data</li>
-            <li>Static frontend served by nginx, API at api-watcher.derekcyr.ca</li>
-            <li>Routed through Nginx Proxy Manager, source in GitHub</li>
+            <li><span><b>Ledger:</b> purchases and returns, with splits by 50/50, custom percent or exact dollars</span></li>
+            <li><span><b>Amex:</b> statement periods, a due-date countdown, and a check against the real statement</span></li>
+            <li><span><b>Budget:</b> a four-step wizard (income, paycheck split, fixed costs, allocate) with alerts near the limit</span></li>
+            <li><span><b>Bills + Data:</b> monthly bill history with averages, a six-month trend, category drill-downs and CSV export</span></li>
+            <li><span><b>Feel:</b> swipe between tabs, light and dark mode, installs to the home screen</span></li>
           </ul>
           <div class="arch"><p class="kicker">ARCHITECTURE</p>
-            <div class="arch-flow"><span>nginx (static)</span><em>→</em><span>PostgREST API</span><em>→</em><span>PostgreSQL</span></div>
+            <div class="arch-flow"><span>HTML / CSS / JS</span><em>→</em><span>PostgREST API</span><em>→</em><span>PostgreSQL</span><em>→</em><span>Replicated backups</span></div>
           </div>
-          <div class="chips"><span>JavaScript</span><span>nginx</span><span>PostgREST</span><span>PostgreSQL</span><span>Coolify</span><span>GitHub</span></div>
+          <p class="private"><svg class="i"><use href="#i-lock"/></svg>The real app holds real data. This demo never touches it.</p>
+          <div class="chips"><span>JavaScript</span><span>PostgREST</span><span>PostgreSQL</span><span>Coolify</span><span>Docker</span><span>PWA</span></div>
+        </div>
+      </div>
+
+      <div class="app-pane" data-pane="watcher">
+        <div class="app-info">
+          <p class="kicker">INSTALLABLE WEB APP · OWN API</p>
+          <h3 style="margin-top:10px">Watcher</h3>
+          <p class="tag">A tracker for my watch collection: what is in rotation, what I am considering, and what I want next. Tap a watch in the demo to open it, or add your own.</p>
+          <ul class="feat">
+            <li><span><b>Collections:</b> Rotation, Ideas and Wants tabs with live counts</span></li>
+            <li><span><b>Sorting:</b> by date added, A to Z, brand or price</span></li>
+            <li><span><b>Photos:</b> several per watch, with a cover photo, reordering and a swipeable spotlight view</span></li>
+            <li><span><b>Specs:</b> case size, movement, water resistance, crystal and role for each watch</span></li>
+            <li><span><b>Feel:</b> swipe between tabs, pull to refresh, automatic dark mode, installs to the home screen</span></li>
+          </ul>
+          <div class="arch"><p class="kicker">ARCHITECTURE</p>
+            <div class="arch-flow"><span>nginx (static)</span><em>→</em><span>PostgREST API</span><em>→</em><span>PostgreSQL</span><em>→</em><span>Replicated backups</span></div>
+          </div>
+          <p class="private"><svg class="i"><use href="#i-lock"/></svg>The real app holds my real collection. This demo never touches it.</p>
+          <div class="chips"><span>JavaScript</span><span>nginx</span><span>PostgREST</span><span>PostgreSQL</span><span>Coolify</span><span>PWA</span></div>
         </div>
       </div>
     </div>
@@ -848,7 +824,6 @@ footer{margin-top:96px;padding:48px 0;border-top:1px solid var(--line)}
       <p class="kicker" style="margin-bottom:14px">PUBLIC ROUTES</p>
       <div class="rt"><span class="h">portfolio.derekcyr.ca</span><span class="ar">→</span><span class="s">This site · Coolify</span><span class="st"><span class="pulse"><i></i><i></i></span>live</span></div>
       <div class="rt"><span class="h">watcher.derekcyr.ca</span><span class="ar">→</span><span class="s">Watcher frontend · nginx</span><span class="st"><span class="pulse"><i></i><i></i></span>live</span></div>
-      <div class="rt"><span class="h">api-watcher.derekcyr.ca</span><span class="ar">→</span><span class="s">Watcher API · PostgREST</span><span class="st"><span class="pulse"><i></i><i></i></span>live</span></div>
       <div class="rt"><span class="h">kuma.derekcyr.ca</span><span class="ar">→</span><span class="s">Uptime Kuma status</span><span class="st"><span class="pulse"><i></i><i></i></span>live</span></div>
     </div>
   </div>
@@ -907,7 +882,10 @@ footer{margin-top:96px;padding:48px 0;border-top:1px solid var(--line)}
         </div>
       </div>
       <div class="road reveal d2">
-        <h4>What's next</h4>
+        <h4>In place</h4>
+        <div class="road-i"><span class="o ok"></span><div><b>Hourly Proxmox snapshots</b><span>Any single VM rolls back on its own.</span></div></div>
+        <div class="road-i"><span class="o ok"></span><div><b>App databases with replicated backups</b><span>DG Ledger and Watcher each run their own PostgreSQL database, backed up with replication.</span></div></div>
+        <h4 style="margin-top:22px">What's next</h4>
         <div class="road-i"><span class="o"></span><div><b>Daily ZFS replication to TrueNAS</b><span>A second copy that survives even if the Proxmox host dies.</span></div></div>
         <div class="road-i"><span class="o"></span><div><b>Ansible, infrastructure as code</b><span>Every VM and LXC as a playbook. Rebuild the lab from one command.</span></div></div>
         <div class="road-i"><span class="o"></span><div><b>Wazuh SIEM + Suricata IDS</b><span>Central logging and intrusion detection with a full audit trail.</span></div></div>
@@ -1106,21 +1084,28 @@ footer{margin-top:96px;padding:48px 0;border-top:1px solid var(--line)}
     requestAnimationFrame(step);
   });
 
-  /* ── app switcher ── */
+  /* ── app switcher + live demo iframe ── */
+  const frame = $("#app-frame"), cover = $("#frame-cover"), openLink = $("#dv-open");
+  const SRC = { ledger:"demos/ledger.html", watcher:"demos/watcher.html" };
+  let current = "ledger", loaded = false;
+  function loadFrame(src) {
+    cover.classList.remove("gone");
+    frame.src = src + "?v=" + Date.now();
+    loaded = true;
+  }
+  frame.addEventListener("load", () => { if (loaded) cover.classList.add("gone"); });
+  const fio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !loaded) { loadFrame(SRC[current]); fio.disconnect(); } }), { rootMargin: "300px" });
+  fio.observe(frame);
   $$(".app-btn").forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.app === current) return;
+    current = b.dataset.app;
     $$(".app-btn").forEach(x => x.classList.toggle("on", x === b));
-    $$(".app-pane").forEach(p => {
-      const on = p.dataset.pane === b.dataset.app;
-      p.classList.toggle("on", on);
-      if (on) $$(".browser,.app-info", p).forEach(el => { el.style.animation = "none"; el.offsetHeight; el.style.animation = ""; });
-    });
+    $$(".app-pane").forEach(p => p.classList.toggle("on", p.dataset.pane === current));
+    openLink.href = SRC[current];
+    loadFrame(SRC[current]);
   }));
+  $("#dv-reset").addEventListener("click", () => loadFrame(SRC[current]));
 
-  /* watcher mock tabs */
-  $$(".wt-tab").forEach(b => b.addEventListener("click", () => {
-    $$(".wt-tab").forEach(x => x.classList.toggle("on", x === b));
-    $$(".wt-view").forEach(v => v.classList.toggle("on", v.dataset.v === b.dataset.v));
-  }));
 
   /* ── deploy pipeline ── */
   const stages = $$("#stages .stage"), srail = $("#stages .rail i"), log = $("#log"), runBtn = $("#run-deploy");
@@ -1175,8 +1160,8 @@ footer{margin-top:96px;padding:48px 0;border-top:1px solid var(--line)}
     ["Uptime Kuma","mon","Uptime checks and alerts, public status page"],
     ["Nagios","mon","Host and service monitoring"],
     ["Portfolio","mine","This site, deployed from GitHub"],
-    ["DG Ledger","mine","Shared household expense tracker"],
-    ["Watcher","mine","Watch collection tracker with its own API"],
+    ["DG Ledger","mine","Household finances, own database"],
+    ["Watcher","mine","Watch collection tracker, own database"],
     ["Nextcloud","apps","Self-hosted files and sync"],
     ["Vikunja","apps","Tasks and to-do lists"],
     ["Navidrome","apps","Music streaming server"],
