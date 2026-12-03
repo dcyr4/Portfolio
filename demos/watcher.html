@@ -183,6 +183,10 @@ main{padding-top:20px; touch-action:pan-y;}
 @media (prefers-color-scheme: dark){ .sort-btn[aria-pressed="true"]{color:var(--gold);} }
 .sort-btn .dir{margin-left:3px; opacity:.7;}
 
+.card .photo .credit{position:absolute; left:8px; bottom:8px; max-width:70%; background:rgba(0,0,0,.55); color:#fff; font-size:9px; padding:2px 7px; border-radius:100px; text-decoration:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.spot-credit{padding:8px 20px 0; font-size:10.5px;}
+.spot-credit .credit{color:var(--ink-dim); text-decoration:underline;}
+.card .photo img{object-fit:cover;}
 .toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--ink); color:var(--bg); padding:10px 18px; border-radius:100px; font-size:13px; z-index:40; opacity:0; pointer-events:none; transition:opacity .2s;}
 .toast.show{opacity:1;}
 </style>
@@ -341,7 +345,7 @@ main{padding-top:20px; touch-action:pan-y;}
             '<button class="icon-btn" data-edit="' + p.id + '" title="Edit" aria-label="Edit">&#9998;</button>' +
             '<button class="icon-btn danger" data-del="' + p.id + '" title="Delete" aria-label="Delete">&times;</button>' +
           '</div>' +
-          '<div class="photo">' + photo + '</div>' +
+          '<div class="photo">' + photo + creditFor(p, 0) + '</div>' +
           '<div class="body">' +
             '<div class="top-row">' +
               '<h3>' + escapeHtml(p.title || 'Untitled') + '</h3>' +
@@ -361,46 +365,38 @@ main{padding-top:20px; touch-action:pan-y;}
   }
 
   // ---- API (DEMO: in-memory, sample data, resets on reload) ----
-  function dialPhoto(o){
-    var idx = '';
-    for(var i=0;i<12;i++){ var a=i*30*Math.PI/180, r1=i%3===0?62:66, r2=74;
-      idx += '<line x1="'+(200+r1*Math.sin(a)).toFixed(1)+'" y1="'+(150-r1*Math.cos(a)).toFixed(1)+'" x2="'+(200+r2*Math.sin(a)).toFixed(1)+'" y2="'+(150-r2*Math.cos(a)).toFixed(1)+'" stroke="'+o.idx+'" stroke-width="'+(i%3===0?5:3)+'" stroke-linecap="round"/>'; }
-    var bezel = o.bezel ? '<circle cx="200" cy="150" r="98" fill="'+o.bezel+'"/><circle cx="200" cy="150" r="98" fill="none" stroke="#ffffff22" stroke-width="10" stroke-dasharray="2 13.4"/>' : '';
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">' +
-      '<defs><radialGradient id="bg" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="'+o.bg1+'"/><stop offset="1" stop-color="'+o.bg2+'"/></radialGradient>' +
-      '<radialGradient id="dl" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#ffffff" stop-opacity=".18"/><stop offset=".6" stop-color="#ffffff" stop-opacity="0"/></radialGradient>' +
-      '<linearGradient id="cs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f2ef"/><stop offset=".5" stop-color="#9a9a96"/><stop offset="1" stop-color="#e4e4df"/></linearGradient></defs>' +
-      '<rect width="400" height="300" fill="url(#bg)"/>' +
-      '<rect x="160" y="-10" width="80" height="90" rx="10" fill="'+o.strap+'"/><rect x="160" y="220" width="80" height="90" rx="10" fill="'+o.strap+'"/>' +
-      '<circle cx="200" cy="150" r="110" fill="url(#cs)"/>' + bezel +
-      '<rect x="306" y="140" width="16" height="20" rx="3" fill="url(#cs)"/>' +
-      '<circle cx="200" cy="150" r="'+(o.bezel?82:94)+'" fill="'+o.dial+'"/>' + idx +
-      '<line x1="200" y1="150" x2="'+(200+44*Math.sin(-0.9)).toFixed(1)+'" y2="'+(150-44*Math.cos(-0.9)).toFixed(1)+'" stroke="'+o.hand+'" stroke-width="7" stroke-linecap="round"/>' +
-      '<line x1="200" y1="150" x2="'+(200+64*Math.sin(1.1)).toFixed(1)+'" y2="'+(150-64*Math.cos(1.1)).toFixed(1)+'" stroke="'+o.hand+'" stroke-width="5" stroke-linecap="round"/>' +
-      '<line x1="200" y1="160" x2="'+(200+70*Math.sin(2.6)).toFixed(1)+'" y2="'+(150-70*Math.cos(2.6)).toFixed(1)+'" stroke="'+(o.sec||'#c0392b')+'" stroke-width="2"/>' +
-      '<circle cx="200" cy="150" r="6" fill="'+o.hand+'"/>' +
-      '<circle cx="200" cy="150" r="'+(o.bezel?82:94)+'" fill="url(#dl)"/></svg>';
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  }
   var T = Date.now();
+  // Real photos from Wikimedia Commons, hotlinked, each credited per its licence.
+  function wm(file){ return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=900'; }
+  function page(file){ return 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(file.replace(/ /g,'_')); }
+  function P(file, author, licence){ return { src: wm(file), credit: author + ' · ' + licence, link: page(file) }; }
   var demoPosts = [
-    { id:1, category:'rotation', title:'Tudor Black Bay 58', model:'M79030N-0001', dial:'Black', role:'daily', price:'$5,450 CAD', case_size:'39mm', movement:'MT5402 automatic', wr:'200m', crystal:'Sapphire', notes:'Sample entry. Goes with everything, wears smaller than the numbers suggest.', created_at:T-9e6,
-      images:[dialPhoto({bg1:'#5a4a35',bg2:'#1d1710',strap:'#2b2219',dial:'#15171a',idx:'#e8dcc0',hand:'#e8dcc0',bezel:'#1b1c1f',sec:'#d4b26a'}), dialPhoto({bg1:'#cfc6b2',bg2:'#8d826b',strap:'#5b4632',dial:'#15171a',idx:'#e8dcc0',hand:'#e8dcc0',bezel:'#1b1c1f',sec:'#d4b26a'})] },
-    { id:2, category:'rotation', title:'Seiko Alpinist', model:'SPB121J1', dial:'Green', role:'tool', price:'$1,100 CAD', case_size:'39.5mm', movement:'6R35 automatic', wr:'200m', crystal:'Sapphire', notes:'Sample entry. The field watch for weekends and hikes.', created_at:T-8e6,
-      images:[dialPhoto({bg1:'#3e5a4c',bg2:'#132019',strap:'#4a3424',dial:'#1f4a3b',idx:'#f2eadb',hand:'#f2eadb'})] },
-    { id:3, category:'rotation', title:'Hamilton Khaki Field Mechanical', model:'H69439931', dial:'Black', role:'beater', price:'$720 CAD', case_size:'38mm', movement:'H-50 hand-wound', wr:'50m', crystal:'Sapphire', notes:'Sample entry. Hand-wound, wear-anywhere beater.', created_at:T-7e6,
-      images:[dialPhoto({bg1:'#8a8466',bg2:'#3a3826',strap:'#55573a',dial:'#1a1b19',idx:'#f2efe4',hand:'#f2efe4',sec:'#e0a640'})] },
-    { id:4, category:'rotation', title:'Orient Bambino', model:'RA-AC0M04Y', dial:'Cream', role:'dress', price:'$260 CAD', case_size:'38mm', movement:'F6724 automatic', wr:'30m', crystal:'Domed mineral', notes:'Sample entry. Domed crystal, cheap thrills, weddings.', created_at:T-6e6,
-      images:[dialPhoto({bg1:'#e9e1cf',bg2:'#b5a888',strap:'#6b4428',dial:'#efe6d0',idx:'#2a2420',hand:'#2a2420'})] },
-    { id:5, category:'ideas', title:'Grand Seiko Snowflake', model:'SBGA211', dial:'White', role:'statement', price:'$8,500 CAD', case_size:'41mm', movement:'9R65 Spring Drive', wr:'100m', crystal:'Sapphire', notes:'Sample entry. The dial texture is the whole point.', created_at:T-5e6,
-      images:[dialPhoto({bg1:'#dfe5ea',bg2:'#8e9aa6',strap:'#c9ccd0',dial:'#f6f7f8',idx:'#6b7480',hand:'#4a525c',sec:'#2a5aa8'})] },
-    { id:6, category:'ideas', title:'Omega Speedmaster Professional', model:'310.30.42.50.01.001', dial:'Black', role:'statement', price:'$9,800 CAD', case_size:'42mm', movement:'3861 manual', wr:'50m', crystal:'Hesalite', notes:'Sample entry. Someday watch.', created_at:T-4e6,
-      images:[dialPhoto({bg1:'#3a3d42',bg2:'#101113',strap:'#c9ccd0',dial:'#121315',idx:'#f0f0ea',hand:'#f0f0ea',bezel:'#161719'})] },
-    { id:7, category:'planning', title:'Sinn 556 I', model:'556.010', dial:'Black', role:'daily', price:'$1,900 CAD', case_size:'38.5mm', movement:'SW200-1 automatic', wr:'200m', crystal:'Sapphire', notes:'Sample entry. Next purchase, saving for it.', created_at:T-3e6,
-      images:[dialPhoto({bg1:'#5d6670',bg2:'#1c2024',strap:'#cfd2d6',dial:'#17191c',idx:'#f2f2ee',hand:'#f2f2ee'})] },
-    { id:8, category:'planning', title:'Seiko 5 Sports', model:'SRPD51K1', dial:'Blue', role:'beater', price:'$400-450 CAD', case_size:'42.5mm', movement:'4R36 automatic', wr:'100m', crystal:'Hardlex', notes:'Sample entry. Cheap and cheerful gift idea.', created_at:T-2e6,
-      images:[dialPhoto({bg1:'#2d4766',bg2:'#0c1522',strap:'#c9ccd0',dial:'#1e3a66',idx:'#f2f2ee',hand:'#f2f2ee',bezel:'#13284a'})] }
+    { id:1, category:'rotation', title:'Tudor Black Bay 54', model:'M79000N-0001', dial:'Black', role:'daily', price:'$5,300 CAD', case_size:'37mm', movement:'MT5400 automatic', wr:'200m', crystal:'Sapphire', notes:'Sample entry. Small, tidy diver that goes with everything.', created_at:T-9e6,
+      photos:[P('Tudor Black Bay 54 ref. m79000n-0001.jpg','EMore98','CC BY-SA 4.0')] },
+    { id:2, category:'rotation', title:'Seiko 5 Sports', model:'SNZH53K1', dial:'Blue', role:'tool', price:'$300 CAD', case_size:'42mm', movement:'7S36 automatic', wr:'100m', crystal:'Hardlex', notes:'Sample entry. The weekend diver.', created_at:T-8e6,
+      photos:[P('Seiko 5 Sports SNZH53K1.jpg','Daniel Zimmermann','CC BY 2.0')] },
+    { id:3, category:'rotation', title:'Hamilton Khaki Field', model:'H70515137', dial:'Black', role:'beater', price:'$700 CAD', case_size:'42mm', movement:'Automatic', wr:'100m', crystal:'Sapphire', notes:'Sample entry. Wear-anywhere field watch.', created_at:T-7e6,
+      photos:[P('Military-Watch-Hamilton-Khaki-Field-H70515137.jpg','李中中123','CC BY-SA 3.0')] },
+    { id:4, category:'ideas', title:'Grand Seiko Snowflake', model:'SBGA011', dial:'White', role:'statement', price:'$8,500 CAD', case_size:'41mm', movement:'9R65 Spring Drive', wr:'100m', crystal:'Sapphire', notes:'Sample entry. The dial texture is the whole point.', created_at:T-6e6,
+      photos:[P('Grand Seiko SBGA011.jpg','Faustine seiko','CC BY-SA 3.0')] },
+    { id:5, category:'ideas', title:'Omega Speedmaster Professional', model:'Moonwatch', dial:'Black', role:'statement', price:'$9,800 CAD', case_size:'42mm', movement:'Manual chronograph', wr:'50m', crystal:'Hesalite', notes:'Sample entry. Someday watch.', created_at:T-5e6,
+      photos:[P('OMEGA-Speedmaster-Professional-Front.jpg','Torsten Bolten','Public domain'), P('Vintage Omega Speedmaster 145.012-67.jpg','Shane Lin','CC BY-SA 2.0')] },
+    { id:6, category:'ideas', title:'Grand Seiko Hi-Beat', model:'Automatic Hi-Beat', dial:'Silver', role:'dress', price:'$7,000 CAD', movement:'Hi-beat automatic', crystal:'Sapphire', notes:'Sample entry.', created_at:T-4e6,
+      photos:[P('Grand Seiko Automatic Hi-Beat.jpg','Dnalor 01','CC BY-SA 3.0 AT')] },
+    { id:7, category:'planning', title:'Citizen Promaster Diver', model:'AP0440-14F', dial:'Black', role:'tool', price:'$350-400 CAD', movement:'Eco-Drive solar', wr:'200m', notes:'Sample entry. Solar, never needs winding.', created_at:T-3e6,
+      photos:[P("Citizen Promaster Eco-Drive AP0440-14F Diver's 200 m on a Citizen bracelet.JPG",'Francis Flinch','Public domain')] },
+    { id:8, category:'planning', title:'Orient World Time', model:'CEY04002B', dial:'Black', role:'daily', price:'$250 CAD', movement:'Mechanical', notes:'Sample entry.', created_at:T-2e6,
+      photos:[P('Orient CEY04002B.jpg','Hustvedt','CC BY-SA 3.0')] },
+    { id:9, category:'planning', title:'Seiko 5', model:'SNKA23', dial:'Black', role:'beater', price:'$150 CAD', movement:'Automatic', notes:'Sample entry.', created_at:T-1e6,
+      photos:[P('Seiko 5 SNKA23 watch.JPG','Ash Crow','CC BY-SA 3.0')] }
   ];
+  demoPosts.forEach(function(p){ p.images = p.photos.map(function(x){ return x.src; }); });
+  function creditFor(post, i){
+    var ph = (post.photos || [])[i || 0];
+    var imgs = post.images || [];
+    if(ph && imgs[i || 0] !== ph.src) ph = (post.photos || []).filter(function(x){ return x.src === imgs[i || 0]; })[0];
+    return ph ? '<a class="credit" href="' + ph.link + '" target="_blank" rel="noopener">Photo: ' + escapeHtml(ph.credit) + ' · Wikimedia Commons</a>' : '';
+  }
   var nextId = 100;
   function clone(o){ return JSON.parse(JSON.stringify(o)); }
   function wait(){ return new Promise(function(r){ setTimeout(r, 180); }); }
@@ -740,6 +736,7 @@ main{padding-top:20px; touch-action:pan-y;}
             navs + dots +
             '<button class="close" id="spotClose">&times;</button>' +
           '</div>' +
+          '<div class="spot-credit" id="spotCredit">' + creditFor(post, 0) + '</div>' +
           '<div class="content">' +
             '<div class="top-row">' +
               '<div><h2>' + escapeHtml(post.title || 'Untitled') + '</h2><div class="model">' + escapeHtml(post.model || '') + '</div></div>' +
@@ -771,6 +768,7 @@ main{padding-top:20px; touch-action:pan-y;}
       spotState.idx = i;
       var img = document.getElementById('spotImg');
       if(img) img.src = imgs[i];
+      var sc = document.getElementById('spotCredit'); if(sc) sc.innerHTML = creditFor(post, i);
       document.querySelectorAll('.spot .dots span').forEach(function(d, di){
         d.classList.toggle('on', di === i);
       });
@@ -822,6 +820,7 @@ main{padding-top:20px; touch-action:pan-y;}
   document.getElementById('grid').addEventListener('click', async function(e){
     var editBtn = e.target.closest('[data-edit]');
     var delBtn = e.target.closest('[data-del]');
+    if(e.target.closest('.credit')) return;
     var card = e.target.closest('.card');
     if(!card) return;
     var id = card.dataset.id;
