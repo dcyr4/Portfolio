@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Derek Cyr | Homelab</title>
-<meta name="description" content="Derek Cyr's homelab: a Proxmox private cloud with OPNsense and VLAN segmentation, a Coolify deploy pipeline, and three self-built apps hosted on derekcyr.ca." />
+<meta name="description" content="Derek Cyr's homelab: a Proxmox private cloud with OPNsense and VLAN segmentation, a Coolify deploy pipeline, and self-built apps hosted on derekcyr.ca." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -284,6 +284,55 @@ section.ch{padding:88px 0 24px;scroll-margin-top:120px}
 @media (max-width:860px){.app-stage{grid-template-columns:1fr}.b-body{min-height:0}}
 @media (max-width:420px){.app-btn .ab-t small{display:none}.mk-tiles{grid-template-columns:1fr 1fr}.mk-tiles .mk-tile:last-child{display:none}}
 
+
+/* watcher mock */
+.wt{font-size:.8rem}
+.wt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.wt-h{font-family:var(--display);font-size:1.2rem;line-height:1.2}
+.wt-sub{font-family:var(--mono);font-size:.6rem;color:var(--ink-faint);margin-top:3px}
+.wt-add{font-family:var(--mono);font-size:.62rem;padding:6px 10px;border-radius:7px;background:var(--ink);color:var(--paper);white-space:nowrap}
+.wt-tabs{display:flex;gap:4px;padding:3px;background:var(--surface-2);border-radius:9px;margin-bottom:14px}
+.wt-tab{flex:1;padding:7px;border-radius:7px;font-size:.72rem;color:var(--ink-soft);transition:all .2s}
+.wt-tab.on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(20,24,31,.08)}
+.wt-view{display:none}.wt-view.on{display:block;animation:mdIn .35s var(--ease)}
+.wt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.wt-stats div{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.wt-stats b{display:block;font-family:var(--mono);font-size:.95rem;color:var(--ink)}
+.wt-stats span{font-family:var(--mono);font-size:.55rem;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.05em}
+.wt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.wt-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 9px 9px;text-align:center;transition:transform .25s var(--ease),box-shadow .25s}
+.wt-card:hover{transform:translateY(-2px);box-shadow:0 12px 20px -16px rgba(20,24,31,.4)}
+.wt-card .dial{width:58%;margin:2px auto 9px}
+.wn{font-size:.74rem;font-weight:600;line-height:1.25}
+.wb{font-family:var(--mono);font-size:.56rem;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.wc{font-family:var(--mono);font-size:.56rem;color:var(--ink-soft);margin-top:4px}
+.wt-wear{height:4px;border-radius:999px;background:var(--surface-2);margin-top:8px;overflow:hidden}
+.wt-wear i{display:block;height:100%;background:var(--signal);border-radius:999px}
+.dial{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.18),transparent 55%),var(--dial);box-shadow:0 0 0 3px #CFCFC6,0 0 0 5px #E8E8E1,0 4px 10px rgba(20,24,31,.25)}
+.dial::before{content:"";position:absolute;inset:7%;border-radius:50%;background:repeating-conic-gradient(var(--hand) 0 1.6deg,transparent 1.6deg 30deg);-webkit-mask:radial-gradient(circle,transparent 76%,#000 77%);mask:radial-gradient(circle,transparent 76%,#000 77%);opacity:.9}
+.dial i{position:absolute;left:50%;bottom:50%;background:var(--hand);border-radius:2px;transform-origin:50% 100%}
+.dial .hh{width:3px;height:26%;transform:translateX(-50%) rotate(-50deg)}
+.dial .mh{width:2px;height:38%;transform:translateX(-50%) rotate(62deg)}
+.dial b{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:var(--hand);transform:translate(-50%,-50%)}
+.wt-week{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:9px 11px;background:var(--surface);border:1px solid var(--line);border-radius:9px}
+.wt-week span{font-family:var(--mono);font-size:.58rem;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.05em}
+.wt-week div{display:flex;gap:6px}
+.wt-week i{width:14px;height:14px;border-radius:50%;display:block}
+.wt-week i.today{border:1.5px dashed var(--ink-faint)}
+.wt-list{display:grid;gap:8px}
+.wt-row{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.wt-row.slim{grid-template-columns:1fr auto}
+.wt-r{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.wt-r b{font-family:var(--mono);font-size:.78rem}
+.wt-r .pill{font-size:.52rem;padding:3px 7px}
+.wt-goal{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.wt-goal-top{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:center}
+.wt-prog{height:8px;border-radius:999px;background:var(--surface-2);margin-top:14px;overflow:hidden}
+.wt-prog i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--signal),#3E9A85)}
+.wt-goal-n{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.64rem;color:var(--ink-soft);margin-top:8px}
+.wt-goal-n b{color:var(--ink)}
+@media (max-width:520px){.wt-grid{grid-template-columns:1fr 1fr}}
+
 /* ── pipeline ── */
 .pipe-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border-bottom:1px solid var(--cline);flex-wrap:wrap}
 .pipe-top p{font-size:.85rem;color:#A9B4AF;max-width:440px}
@@ -469,8 +518,8 @@ footer{margin-top:96px;padding:48px 0;border-top:1px solid var(--line)}
   <div class="wrap">
     <div class="eyebrow live reveal in"><span class="pulse"><i></i><i></i></span>Proxmox · OPNsense · Coolify · Self-hosted</div>
     <h1 class="reveal in d1">A private cloud,<br/>built and run <em>at home.</em></h1>
-    <p class="lede reveal in d2">One Proxmox host, a ZFS storage box, a firewall that denies by default, and a deploy pipeline that ships three apps I built myself to my own domain. Same habits as my day job, with nobody to escalate to.</p>
-    <p class="facts reveal in d2"><b>20+</b> services<span class="sep">·</span><b>3</b> self-built apps<span class="sep">·</span>git push to live on <b>derekcyr.ca</b></p>
+    <p class="lede reveal in d2">One Proxmox host, a ZFS storage box, a firewall that denies by default, and a deploy pipeline that ships the apps I build myself to my own domain. Same habits as my day job, with nobody to escalate to.</p>
+    <p class="facts reveal in d2"><b>20</b> services<span class="sep">·</span><b>2</b> self-built apps<span class="sep">·</span>git push to live on <b>derekcyr.ca</b></p>
 
     <div class="console specs reveal in d3" id="specs">
       <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="title">spec-sheet</span><span class="right"><span class="pulse"><i></i><i></i></span>in production</span></div>
@@ -479,8 +528,8 @@ footer{margin-top:96px;padding:48px 0;border-top:1px solid var(--line)}
         <div class="spec"><p class="n"><span class="counter" data-to="20">0</span></p><p class="l">CPU threads</p></div>
         <div class="spec"><p class="n"><span class="counter" data-to="4">0</span><small>TB+</small></p><p class="l">ZFS storage</p></div>
         <div class="spec"><p class="n"><span class="counter" data-to="4">0</span></p><p class="l">VLANs</p></div>
-        <div class="spec"><p class="n"><span class="counter" data-to="20">0</span><small>+</small></p><p class="l">Services</p></div>
-        <div class="spec"><p class="n"><span class="counter" data-to="3">0</span></p><p class="l">Apps built</p></div>
+        <div class="spec"><p class="n"><span class="counter" data-to="20">0</span></p><p class="l">Services</p></div>
+        <div class="spec"><p class="n"><span class="counter" data-to="2">0</span></p><p class="l">Apps built</p></div>
       </div>
     </div>
 
@@ -656,12 +705,11 @@ footer{margin-top:96px;padding:48px 0;border-top:1px solid var(--line)}
   <div class="wrap">
     <div class="ch-head reveal">
       <div class="idx">04 / APPS</div>
-      <div><h2>Software I built, running on hardware I run.</h2><p>Three full-stack apps that I designed, wrote and host myself. Each has its own database and its own subdomain, and each one ships through the same pipeline as this site.</p></div>
+      <div><h2>Software I built, running on hardware I run.</h2><p>Two full-stack apps that I designed, wrote and host myself. Each has its own database and its own subdomain, and each one ships through the same pipeline as this site.</p></div>
     </div>
 
     <div class="app-switch reveal d1" role="tablist">
       <button class="app-btn on" data-app="ledger"><span class="ab-i">DG</span><span class="ab-t">DG Ledger<small>shared household finances</small></span></button>
-      <button class="app-btn" data-app="debt"><span class="ab-i">DL</span><span class="ab-t">The Debt Ledger<small>dtrack.derekcyr.ca</small></span></button>
       <button class="app-btn" data-app="watcher"><span class="ab-i">W</span><span class="ab-t">Watcher<small>watcher.derekcyr.ca</small></span></button>
     </div>
 
@@ -702,54 +750,52 @@ footer{margin-top:96px;padding:48px 0;border-top:1px solid var(--line)}
           <div class="chips"><span>JavaScript</span><span>PostgREST</span><span>PostgreSQL</span><span>Coolify</span><span>Docker</span></div>
         </div>
       </div>
-      <!-- DEBT LEDGER -->
-      <div class="app-pane" data-pane="debt">
-        <div class="browser">
-          <div class="b-bar"><span class="dots"><i></i><i></i><i></i></span><span class="b-url"><svg class="i"><use href="#i-lock"/></svg>dtrack.derekcyr.ca</span></div>
-          <div class="b-body">
-            <div class="mk-tabs"><span class="on">Overview</span><span>Accounts</span><span>Payments</span></div>
-            <div class="mk-tiles">
-              <div class="mk-tile"><small>Balance</small><span class="sk d" style="width:80%"></span></div>
-              <div class="mk-tile"><small>Paid off</small><span class="sk g" style="width:60%"></span></div>
-              <div class="mk-tile"><small>Accounts</small><span class="sk d" style="width:30%"></span></div>
-            </div>
-            <div class="mk-prog">
-              <div class="row"><span class="sk d" style="width:80%;margin:0"></span><span class="trk"><i style="width:72%"></i></span><span class="sk" style="margin:0"></span></div>
-              <div class="row"><span class="sk d" style="width:60%;margin:0"></span><span class="trk"><i style="width:45%"></i></span><span class="sk" style="margin:0"></span></div>
-              <div class="row"><span class="sk d" style="width:70%;margin:0"></span><span class="trk"><i style="width:28%"></i></span><span class="sk" style="margin:0"></span></div>
-              <div class="row" style="border:0"><span class="sk d" style="width:50%;margin:0"></span><span class="trk"><i style="width:90%"></i></span><span class="sk" style="margin:0"></span></div>
-            </div>
-            <p class="mk-note">wireframe · real app holds real data</p>
-          </div>
-        </div>
-        <div class="app-info">
-          <p class="kicker">COMPANION APP</p>
-          <h3 style="margin-top:10px">The Debt Ledger</h3>
-          <p class="tag">A companion to DG Ledger for tracking debts and payoff progress. It runs on the same stack and the same pipeline, at its own subdomain.</p>
-          <ul class="feat">
-            <li>Tracks each debt and how far along it is</li>
-            <li>Runs on the same Coolify and Proxmox stack as DG Ledger</li>
-            <li>Deployed from GitHub through Coolify like everything else</li>
-          </ul>
-          <div class="arch"><p class="kicker">ARCHITECTURE</p>
-            <div class="arch-flow"><span>HTML / CSS / JS</span><em>→</em><span>PostgREST API</span><em>→</em><span>PostgreSQL</span></div>
-          </div>
-          <p class="private"><svg class="i"><use href="#i-lock"/></svg>Private: it holds real financial data</p>
-          <div class="chips"><span>JavaScript</span><span>PostgREST</span><span>PostgreSQL</span><span>Coolify</span></div>
-        </div>
-      </div>
       <!-- WATCHER -->
       <div class="app-pane" data-pane="watcher">
         <div class="browser">
           <div class="b-bar"><span class="dots"><i></i><i></i><i></i></span><span class="b-url"><svg class="i"><use href="#i-lock"/></svg>watcher.derekcyr.ca</span></div>
-          <div class="b-body">
-            <div class="mk-tabs"><span class="on">Rotation</span><span>Ideas</span><span>Planning</span></div>
-            <div class="mk-grid">
-              <div class="mk-watch"><div class="face"></div><span class="sk d" style="width:70%;margin:0 auto"></span><span class="sk" style="width:45%;margin:6px auto 0"></span></div>
-              <div class="mk-watch"><div class="face" style="border-color:#BFDDD5"></div><span class="sk d" style="width:60%;margin:0 auto"></span><span class="sk" style="width:50%;margin:6px auto 0"></span></div>
-              <div class="mk-watch"><div class="face" style="border-color:#EED9B4"></div><span class="sk d" style="width:75%;margin:0 auto"></span><span class="sk" style="width:40%;margin:6px auto 0"></span></div>
+          <div class="b-body wt">
+            <div class="wt-head">
+              <div><p class="wt-h">My collection</p><p class="wt-sub">4 in rotation · 3 ideas · 1 goal</p></div>
+              <span class="wt-add">+ Add watch</span>
             </div>
-            <p class="mk-note">wireframe · real app holds real data</p>
+            <div class="wt-tabs" role="tablist">
+              <button class="wt-tab on" data-v="rot">Rotation</button><button class="wt-tab" data-v="ideas">Ideas</button><button class="wt-tab" data-v="plan">Planning</button>
+            </div>
+
+            <div class="wt-view on" data-v="rot">
+              <div class="wt-stats">
+                <div><b>21</b><span>days logged</span></div><div><b>BB58</b><span>most worn</span></div><div><b>4</b><span>in rotation</span></div>
+              </div>
+              <div class="wt-grid">
+                <div class="wt-card"><div class="dial" style="--dial:#16191D;--hand:#E9E4D6" aria-label="Black dial"><i class="hh"></i><i class="mh"></i><b></b></div><p class="wn">Black Bay 58</p><p class="wb">Tudor</p><div class="wt-wear"><i style="width:43%"></i></div><p class="wc">9 days · 43%</p></div>
+                <div class="wt-card"><div class="dial" style="--dial:#1F4A3B;--hand:#F2EEE2" aria-label="Green dial"><i class="hh"></i><i class="mh"></i><b></b></div><p class="wn">Alpinist</p><p class="wb">Seiko</p><div class="wt-wear"><i style="width:29%"></i></div><p class="wc">6 days · 29%</p></div>
+                <div class="wt-card"><div class="dial" style="--dial:#EDE6D3;--hand:#1B1E22" aria-label="Cream dial"><i class="hh"></i><i class="mh"></i><b></b></div><p class="wn">Khaki Field</p><p class="wb">Hamilton</p><div class="wt-wear"><i style="width:19%"></i></div><p class="wc">4 days · 19%</p></div>
+                <div class="wt-card"><div class="dial" style="--dial:#1E2D4A;--hand:#E9E4D6" aria-label="Blue dial"><i class="hh"></i><i class="mh"></i><b></b></div><p class="wn">Bambino</p><p class="wb">Orient</p><div class="wt-wear"><i style="width:9%"></i></div><p class="wc">2 days · 9%</p></div>
+              </div>
+              <div class="wt-week"><span>This week</span><div><i style="background:#16191D"></i><i style="background:#1F4A3B"></i><i style="background:#16191D"></i><i style="background:#EDE6D3;border:1px solid #D8D2C0"></i><i style="background:#16191D"></i><i style="background:#1E2D4A"></i><i class="today"></i></div></div>
+            </div>
+
+            <div class="wt-view" data-v="ideas">
+              <div class="wt-list">
+                <div class="wt-row"><div class="dial" style="--dial:#F4F4F1;--hand:#1B1E22" aria-label="White dial"><i class="hh"></i><i class="mh"></i><b></b></div><div><p class="wn">Snowflake</p><p class="wb">Grand Seiko</p></div><div class="wt-r"><b>$8,500</b><span class="pill a">Dream</span></div></div>
+                <div class="wt-row"><div class="dial" style="--dial:#121417;--hand:#E9E4D6" aria-label="Black dial"><i class="hh"></i><i class="mh"></i><b></b></div><div><p class="wn">Speedmaster Professional</p><p class="wb">Omega</p></div><div class="wt-r"><b>$9,800</b><span class="pill a">Someday</span></div></div>
+                <div class="wt-row"><div class="dial" style="--dial:#202326;--hand:#F2EEE2" aria-label="Black dial"><i class="hh"></i><i class="mh"></i><b></b></div><div><p class="wn">556 A</p><p class="wb">Sinn</p></div><div class="wt-r"><b>$1,900</b><span class="pill g">Next up</span></div></div>
+              </div>
+            </div>
+
+            <div class="wt-view" data-v="plan">
+              <div class="wt-goal">
+                <div class="wt-goal-top"><div class="dial" style="--dial:#202326;--hand:#F2EEE2" aria-label="Black dial"><i class="hh"></i><i class="mh"></i><b></b></div><div><p class="wb">NEXT PURCHASE</p><p class="wn" style="font-size:1rem">Sinn 556 A</p><p class="wc">Target: March</p></div></div>
+                <div class="wt-prog"><i style="width:65%"></i></div>
+                <div class="wt-goal-n"><span><b>$1,240</b> saved</span><span>of $1,900 · 65%</span></div>
+              </div>
+              <div class="wt-list" style="margin-top:12px">
+                <div class="wt-row slim"><div><p class="wn">Sell or keep</p><p class="wb">Bambino: 2 wears in 30 days</p></div><div class="wt-r"><span class="pill a">Review</span></div></div>
+                <div class="wt-row slim"><div><p class="wn">Strap</p><p class="wb">Green NATO for the Alpinist</p></div><div class="wt-r"><b>$35</b></div></div>
+              </div>
+            </div>
+            <p class="mk-note">sample data · the live app holds my real collection</p>
           </div>
         </div>
         <div class="app-info">
@@ -803,7 +849,6 @@ footer{margin-top:96px;padding:48px 0;border-top:1px solid var(--line)}
       <div class="rt"><span class="h">portfolio.derekcyr.ca</span><span class="ar">→</span><span class="s">This site · Coolify</span><span class="st"><span class="pulse"><i></i><i></i></span>live</span></div>
       <div class="rt"><span class="h">watcher.derekcyr.ca</span><span class="ar">→</span><span class="s">Watcher frontend · nginx</span><span class="st"><span class="pulse"><i></i><i></i></span>live</span></div>
       <div class="rt"><span class="h">api-watcher.derekcyr.ca</span><span class="ar">→</span><span class="s">Watcher API · PostgREST</span><span class="st"><span class="pulse"><i></i><i></i></span>live</span></div>
-      <div class="rt"><span class="h">dtrack.derekcyr.ca</span><span class="ar">→</span><span class="s">The Debt Ledger · Coolify</span><span class="st"><span class="pulse"><i></i><i></i></span>live</span></div>
       <div class="rt"><span class="h">kuma.derekcyr.ca</span><span class="ar">→</span><span class="s">Uptime Kuma status</span><span class="st"><span class="pulse"><i></i><i></i></span>live</span></div>
     </div>
   </div>
@@ -814,7 +859,7 @@ footer{margin-top:96px;padding:48px 0;border-top:1px solid var(--line)}
   <div class="wrap">
     <div class="ch-head reveal">
       <div class="idx">06 / SERVICES</div>
-      <div><h2>Twenty-plus services, one closet.</h2><p>Infrastructure, monitoring, my own apps, and the tools I use every day. Filter by what they do.</p></div>
+      <div><h2>Twenty services, one closet.</h2><p>Infrastructure, monitoring, my own apps, and the tools I use every day. Filter by what they do.</p></div>
     </div>
     <div class="filters reveal d1" id="filters"></div>
     <div class="svc-grid reveal d2" id="svc-grid"></div>
@@ -1071,6 +1116,12 @@ footer{margin-top:96px;padding:48px 0;border-top:1px solid var(--line)}
     });
   }));
 
+  /* watcher mock tabs */
+  $$(".wt-tab").forEach(b => b.addEventListener("click", () => {
+    $$(".wt-tab").forEach(x => x.classList.toggle("on", x === b));
+    $$(".wt-view").forEach(v => v.classList.toggle("on", v.dataset.v === b.dataset.v));
+  }));
+
   /* ── deploy pipeline ── */
   const stages = $$("#stages .stage"), srail = $("#stages .rail i"), log = $("#log"), runBtn = $("#run-deploy");
   const LOG = [
@@ -1125,7 +1176,6 @@ footer{margin-top:96px;padding:48px 0;border-top:1px solid var(--line)}
     ["Nagios","mon","Host and service monitoring"],
     ["Portfolio","mine","This site, deployed from GitHub"],
     ["DG Ledger","mine","Shared household expense tracker"],
-    ["The Debt Ledger","mine","Debt and payoff tracker"],
     ["Watcher","mine","Watch collection tracker with its own API"],
     ["Nextcloud","apps","Self-hosted files and sync"],
     ["Vikunja","apps","Tasks and to-do lists"],
