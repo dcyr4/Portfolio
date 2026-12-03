@@ -548,11 +548,11 @@ const PASSCODES = { "demo": 1 }; // demo build: no real passcodes
 
 // Quick-fill buttons on the Ledger tab. Add/remove/edit freely.
 const PRESETS = [
-  {label:'Rent',     desc:'Rent',          category:'Rent',     card:'Amex', split:'50/50', amount:2800},
-  {label:'Internet', desc:'Internet bill', category:'Internet', card:'Amex', split:'50/50', amount:100},
-  {label:'Hydro',    desc:'Hydro bill',    category:'Hydro',    card:'Amex', split:'50/50', amount:120},
-  {label:'Gas',      desc:'Gas bill',      category:'Gas',      card:'Amex', split:'50/50', amount:120},
-  {label:'Water',    desc:'Water bill',    category:'Water',    card:'Amex', split:'50/50', amount:100},
+  {label:'Rent',     desc:'Rent',          category:'Rent',     card:'Amex', split:'50/50', amount:2150},
+  {label:'Internet', desc:'Internet bill', category:'Internet', card:'Amex', split:'50/50', amount:85},
+  {label:'Hydro',    desc:'Hydro bill',    category:'Hydro',    card:'Amex', split:'50/50', amount:100},
+  {label:'Gas',      desc:'Gas bill',      category:'Gas',      card:'Amex', split:'50/50', amount:80},
+  {label:'Water',    desc:'Water bill',    category:'Water',    card:'Amex', split:'50/50', amount:55},
 ];
 
 const CATS = ["Rent","Hydro","Gas","Water","Internet","Groceries","Dining","Household","Fuel","Amazon","Social","Savings","Work","Other"];
@@ -709,52 +709,45 @@ const DEMO_DB = (function seed(){
   const todayDay = now.getDate();
   let n = 0; const id = () => 'e_' + (1700000000000 + (n++) * 1000);
   const r2 = x => Math.round(x*100)/100;
-  const J = (desc, amount, category, day) => ({ desc, amount, category, card:'Amex', paidBy:'joint', splitP1:0.5, day, payerModel:true });
-  const P = (desc, amount, category, card, who, splitP1, day) => ({ desc, amount, category, card, paidBy:who, splitP1, day, payerModel:true });
-  const monthly = [
-    J('Rent', 2800, 'Rent', 1), J('Internet bill', 100, 'Internet', 3), J('Hydro bill', 118.42, 'Hydro', 6),
-    J('Enbridge gas', 96.15, 'Gas', 8), J('Water bill', 64.30, 'Water', 12),
-    J('Costco run', 142.37, 'Groceries', 2), J('Farm Boy', 88.12, 'Groceries', 9), J('No Frills', 63.40, 'Groceries', 15),
-    J('Costco run', 151.75, 'Groceries', 22), J('Metro', 46.30, 'Groceries', 27),
-    J('Canadian Tire', 54.20, 'Household', 11), J('Dollarama', 18.99, 'Household', 24),
-    P('Sushi night', 86.40, 'Dining', 'Amex', 1, 0.5, 13), P('Coffee', 6.45, 'Dining', 'Amex', 2, 0, 5),
-    P('Petro-Canada', 62.10, 'Fuel', 'Visa', 1, 1, 7), P('Esso', 55.80, 'Fuel', 'Mastercard', 2, 0, 19),
-    P('Amazon order', 41.99, 'Amazon', 'Amex', 2, 0, 16), P('Leafs tickets', 120, 'Social', 'Amex', 1, 1, 20),
-    P('Movie night', 38.50, 'Social', 'Amex', 1, 0.5, 26)
-  ];
+  const rnd = (a,b) => r2(a + Math.random()*(b-a));
+  const rday = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+  const pick = arr => arr[Math.floor(Math.random()*arr.length)];
   const expenses = [];
-  [-3,-2,-1,0].forEach((off, mi)=>{
-    const key = ym(off), f = 1 + [0.04,-0.06,0.08,0][mi];
-    monthly.forEach(t=>{
-      if(off === 0 && t.day > todayDay) return;
-      const fixed = ['Rent','Internet'].includes(t.category);
-      expenses.push({ id:id(), desc:t.desc, amount: fixed ? t.amount : r2(t.amount * f * (1 + ((t.day % 5) - 2) * 0.03)),
-        category:t.category, card:t.card, paidBy:t.paidBy, splitP1:t.splitP1, date:key+'-'+pad(t.day), isReturn:false, payerModel:true });
-    });
-    if(off !== 0) expenses.push({ id:id(), desc:'Docking stations for the team', amount:189.97, category:'Work', card:'Amex', paidBy:1, splitP1:1, date:key+'-'+pad(14), isWork:true, reimbursed:true });
+  const add = (key, o) => expenses.push(Object.assign({ id:id(), card:'Amex', isReturn:false, payerModel:true, date:key+'-'+pad(o.day) }, o));
+  [-3,-2,-1,0].forEach(off=>{
+    const key = ym(off), maxDay = off === 0 ? todayDay : 28;
+    const list = [
+      { desc:'Rent', amount:2150, category:'Rent', paidBy:'joint', splitP1:0.5, day:1 },
+      { desc:'Internet bill', amount:85, category:'Internet', paidBy:'joint', splitP1:0.5, day:3 },
+      { desc:'Hydro bill', amount:rnd(70,125), category:'Hydro', paidBy:'joint', splitP1:0.5, day:rday(5,10) },
+      { desc:pick(['Grocery run','Weekly shop','Market haul']), amount:rnd(45,170), category:'Groceries', paidBy:'joint', splitP1:0.5, day:rday(2,12) },
+      { desc:pick(['Grocery run','Weekly shop','Bulk store']), amount:rnd(45,170), category:'Groceries', paidBy:'joint', splitP1:0.5, day:rday(14,26) },
+      { desc:pick(['Hardware store','Cleaning supplies','Home goods']), amount:rnd(12,70), category:'Household', paidBy:'joint', splitP1:0.5, day:rday(4,25) },
+      { desc:pick(['Takeout','Pizza night','Brunch']), amount:rnd(25,95), category:'Dining', paidBy:pick([1,2]), splitP1:0.5, day:rday(3,27) },
+      { desc:'Gas station', amount:rnd(35,75), category:'Fuel', card:pick(['Visa','Amex']), paidBy:1, splitP1:1, day:rday(1,28) },
+      { desc:pick(['Online order','Phone case','Books']), amount:rnd(10,60), category:'Amazon', paidBy:2, splitP1:0, day:rday(1,28) }
+    ];
+    if(Math.random() < 0.6) list.push({ desc:pick(['Concert tickets','Bowling','Escape room']), amount:rnd(30,110), category:'Social', paidBy:1, splitP1:1, day:rday(8,28) });
+    list.forEach(o=>{ if(o.day <= maxDay) add(key, o); });
+    if(off === -1) add(key, { desc:'Monitor cable for work', amount:rnd(20,60), category:'Work', paidBy:1, splitP1:1, day:rday(5,20), isWork:true, reimbursed:true });
   });
-  if(todayDay >= 4) expenses.push({ id:id(), desc:'Returned lamp', amount:-28.50, category:'Household', card:'Amex', paidBy:'joint', splitP1:0.5, date:ym(0)+'-'+pad(Math.min(4,todayDay)), isReturn:true, payerModel:true });
-  expenses.push({ id:id(), desc:'Ethernet cables + keyboard', amount:74.48, category:'Work', card:'Amex', paidBy:1, splitP1:1, date:ym(0)+'-'+pad(Math.min(2,todayDay)), isWork:true, reimbursed:false });
+  if(todayDay >= 2) add(ym(0), { desc:'Returned item', amount:-rnd(15,45), category:'Household', paidBy:'joint', splitP1:0.5, day:Math.min(todayDay,6), isReturn:true });
+  add(ym(0), { desc:'Keyboard for work', amount:rnd(30,90), category:'Work', paidBy:1, splitP1:1, day:1, isWork:true, reimbursed:false });
 
-  const fixed = { Rent:2800, Hydro:120, Gas:120, Water:100, Internet:100 };
-  const mkBudget = () => { const income = 6200, flex = income - 3240, dollars = { Groceries:700, Household:200, Savings:flex-900 };
-    return { income, fixed, dollars, allocations:{ Groceries:700/flex*100, Household:200/flex*100, Savings:(flex-900)/flex*100 }, paycheckSplitP1:55 }; };
+  const fixed = { Rent:2150, Hydro:100, Gas:80, Water:55, Internet:85 };
+  const mkBudget = () => { const income = 5200, flex = income - 2470, g = 650, h = 180;
+    return { income, fixed, dollars:{ Groceries:g, Household:h, Savings:flex-g-h }, allocations:{ Groceries:g/flex*100, Household:h/flex*100, Savings:(flex-g-h)/flex*100 }, paycheckSplitP1:50 }; };
   const budgets = { [ym(-1)]: mkBudget(), [ym(0)]: mkBudget() };
 
+  const amexPaid = off => r2(expenses.filter(e=>e.card==='Amex' && e.date.slice(0,7)===ym(off)).reduce((t,e)=>t+e.amount,0));
   const amexPayments = [
-    { id:'p_1', amount:4180, paidBy:'joint', note:'Statement paid in full', date:ym(-2)+'-20' },
-    { id:'p_2', amount:4260, paidBy:'joint', note:'Statement paid in full', date:ym(-1)+'-20' },
-    { id:'p_3', amount:150, paidBy:1, note:'My share of tickets', date:ym(-1)+'-22' }
+    { id:'p_1', amount:amexPaid(-3), paidBy:'joint', note:'Paid in full', date:ym(-2)+'-18' },
+    { id:'p_2', amount:amexPaid(-2), paidBy:'joint', note:'Paid in full', date:ym(-1)+'-18' }
   ];
-  const personalBudgets = { 1:{ months:{ [ym(0)]:{ income:3400, dollars:{ Dining:150, Fuel:220, Social:200, Amazon:80 } } } }, 2:{ months:{} } };
+  const personalBudgets = { 1:{ months:{ [ym(0)]:{ income:2600, dollars:{ Dining:120, Fuel:180, Social:150, Amazon:60 } } } }, 2:{ months:{} } };
   const hist = (vals) => { const o = {}; vals.forEach((v,i)=>{ if(v!=null) o[ym(i-3)] = v; }); return o; };
-  const bills = [
-    { id:'bill_1', name:'Internet', amounts:hist([100,100,100,null]) },
-    { id:'bill_2', name:'Hydro', amounts:hist([104.88,112.40,131.62,null]) },
-    { id:'bill_3', name:'Water', amounts:hist([61.20,66.05,63.90,null]) },
-    { id:'bill_4', name:'Gas', amounts:hist([71.30,88.45,109.70,null]) },
-    { id:'bill_5', name:'Insurance', amounts:hist([142.00,142.00,142.00,null]) }
-  ];
+  const bills = ['Internet','Hydro','Water','Gas','Insurance'].map((name,i)=>({ id:'bill_'+i, name,
+    amounts: hist([0,1,2].map(()=> name==='Internet' ? 85 : name==='Insurance' ? 110 : rnd(40,120)).concat([null])) }));
   const db = {};
   [['expenses',expenses],['budgets',budgets],['amexPayments',amexPayments],['personalBudgets',personalBudgets],['bills',bills]]
     .forEach(([k,v])=> db[k] = JSON.stringify(v));
@@ -3174,6 +3167,7 @@ function billsMonthTotal(month){
 
 // Small reference card: when each person gets paid this month, next to the bill wave.
 function buildPaydaysCard(ym){
+  return ''; // demo: real pay schedule hidden
   const n1 = state.names.p1, n2 = state.names.p2;
   const pays = paydaysInMonth(ym);
   if(!pays.length) return '';
